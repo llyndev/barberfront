@@ -3,13 +3,13 @@
 import type React from "react"
 import { createContext, useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
-import { authService } from "@/lib/api"
-import type { Usuario } from "@/lib/types"
-import { useToast } from "@/hooks/use-toast"
+import { authApi } from "@/lib/api"
+import type { User } from "@/lib/types"
+import { useToast } from "@/components/ui/use-toast"
 import { useErrorToast } from "@/hooks/use-error-toast"
 
 type AuthContextType = {
-  user: Usuario | null
+  user: User | null
   login: (email: string, password: string) => Promise<void>
   register: (name: string, email: string, telephone: string, password: string, confirmPassword: string) => Promise<void>
   logout: () => void
@@ -25,7 +25,7 @@ export const AuthContext = createContext<AuthContextType>({
 })
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<Usuario | null>(null)
+  const [user, setUser] = useState<User | null>(null)
   const [loading, setLoading] = useState(true)
   const router = useRouter()
   const { toast } = useToast()
@@ -36,7 +36,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const token = localStorage.getItem("token")
       if (token) {
         try {
-          const userData = await authService.getProfile()
+          const userData = await authApi.getProfile()
           setUser(userData)
         } catch (error) {
           console.error("Erro ao carregar usuário:", error)
@@ -51,10 +51,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const login = async (email: string, password: string) => {
     setLoading(true)
     try {
-      const response = await authService.login(email, password)
+      const response = await authApi.login(email, password)
       localStorage.setItem("token", response.token)
 
-      const userData = await authService.getProfile()
+      const userData = await authApi.getProfile()
       setUser(userData)
 
       router.push("/")
@@ -73,7 +73,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const register = async (name: string, email: string, telephone: string, password: string, confirmPassword: string) => {
     setLoading(true)
     try {
-      await authService.register(name, email, telephone, password, confirmPassword)
+      await authApi.register(name, email, telephone, password, confirmPassword)
       toast({
         title: "Registro realizado com sucesso!",
         description: "Agora você pode fazer login.",
