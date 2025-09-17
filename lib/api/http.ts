@@ -3,7 +3,7 @@ import { normalizeError } from '@/lib/errors'
 
 export const http = axios.create({
     baseURL: process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8080',
-    headers: { 'content-Type ': 'application.json' },
+    headers: { 'Content-Type': 'application/json' },
 })
 
 http.interceptors.request.use((config) => {

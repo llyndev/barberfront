@@ -4,7 +4,7 @@ export type States = "SCHEDULED" | "CONFIRMED" | "COMPLETED" | "CANCELED"
 
 export type PaymentMethod = "MONEY" | "CREDIT" | "DEBIT" | "PIX" | "TRANSFER"
 
-export type DayOfWeek = "MONDAY" | "TUESDAY" | "WEDNESDAY" | "THURSDAY" | "FRIDAY" | "SATUDAY" | "SUNDAY"
+export type DayOfWeek = "MONDAY" | "TUESDAY" | "WEDNESDAY" | "THURSDAY" | "FRIDAY" | "SATURDAY" | "SUNDAY"
 
 export type TypeRule = "RECURRING" | "SPECIFIC_DATE"
 
@@ -35,7 +35,7 @@ export interface Scheduling {
     id:number
     client: User
     barber: User
-    BarberService: BarberService[]
+    barberService: BarberService[]
     dateTime: string
     states: States
     reason?: string
@@ -44,7 +44,7 @@ export interface Scheduling {
     additionalValue?: number
     totalValue?: number
     additionalServicesList?: AdditionalService[]
-    dataHoraCOnclusão?: string
+    dateTimeCompletion?: string
 }
 
 export interface authResponse {
@@ -73,6 +73,15 @@ export interface WeeklySchedule {
     active: boolean
     openTime: string | null
     closeTime: string | null
+}
+
+export interface SpecificDate {
+    id?: number
+    specificDate: string
+    active: boolean
+    openTime: string | null
+    closeTime: string | null
+    typeRule?: TypeRule
 }
 
 export interface CreateSchedulingPayload {

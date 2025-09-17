@@ -42,6 +42,6 @@ export function buildErrorToastPayload(normalized: NormalizedError) {
     return {
         title: 'Erro',
         description: extractUserMessage(normalized),
-        variant: 'descrutive' as const
+        variant: 'destructive' as const
     }
 }

@@ -1,7 +1,7 @@
 import { get, post, put, del } from "./http";
 import type { BarberService } from "../types";
 
-export const serviceApi = {
+export const servicesApi = {
     getAll: () => get<BarberService[]>('/barber-service'),
     getById: (id: number) => get<BarberService>(`/barber-service/${id}`),
     create: (data: Partial<BarberService>) => post<BarberService>('/barber-service', data),
