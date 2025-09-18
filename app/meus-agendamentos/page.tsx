@@ -56,7 +56,8 @@ export default function MeusAgendamentosPage() {
     setIsLoading(true)
     try {
       const data = await schedulingApi.getByClient()
-      setAgendamentos(data)
+      const scheduledAgendamentos = data.filter(agendamento => agendamento.states === "SCHEDULED")
+      setAgendamentos(scheduledAgendamentos)
     } catch (error) {
       pushError(error, { description: "Não foi possível carregar seus agendamentos." })
     } finally {
@@ -108,7 +109,7 @@ export default function MeusAgendamentosPage() {
 
   return (
     <div className="container py-10">
-      <h1 className="mb-6 text-3xl font-bold">Meus Agendamentos</h1>
+      <h1 className="mb-6 text-3xl font-bold">Meus Agendamentos Ativos</h1>
 
       {isLoading ? (
         <div className="flex h-40 items-center justify-center">
@@ -119,9 +120,9 @@ export default function MeusAgendamentosPage() {
           <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-muted">
             <Calendar className="h-10 w-10 text-muted-foreground" />
           </div>
-          <h2 className="mt-4 text-lg font-semibold">Nenhum agendamento encontrado</h2>
+          <h2 className="mt-4 text-lg font-semibold">Nenhum agendamento ativo</h2>
           <p className="mt-2 text-muted-foreground">
-            Você ainda não possui agendamentos. Que tal agendar um corte agora?
+            Você não possui agendamentos ativos no momento. Que tal agendar um corte agora?
           </p>
           <Button className="mt-4" onClick={() => router.push("/agendamento")}>
             Agendar Corte

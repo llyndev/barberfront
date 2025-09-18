@@ -52,3 +52,7 @@ export function put<T>(url: string, data?: any, config?: AxiosRequestConfig) {
 export function del<T = void>(url: string, config?: AxiosRequestConfig) {
     return apiCall<T>(() => http.delete<T>(url, config))
 }
+
+export function patch<T>(url: string, data?: any, config?: AxiosRequestConfig) {
+    return apiCall<T>(() => http.patch<T>(url, data, config))
+}
