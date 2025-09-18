@@ -1,4 +1,4 @@
-import {get, post, put, del} from './http'
+import {get, post, put, del, patch} from './http'
 import { User } from '@/lib/types'
 
 export const usersApi = {
@@ -8,5 +8,5 @@ export const usersApi = {
     update: (id:number, user: Partial<User>) => put<User>(`/users/${id}`, user),
     delete: (id: number) => get(`/users/${id}`),
     getBarbers: () => get<User[]>('/users/barbers'),
-    updateRole: (id: number, role: string) => post<User>(`/users/${id}`, { role })
+    updateRole: (id: number, role: string) => patch<User>(`/users/${id}`, { role })
 }

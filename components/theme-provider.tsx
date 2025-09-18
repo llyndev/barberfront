@@ -1,5 +1,6 @@
 "use client"
 import { ThemeProvider as NextThemesProvider } from "next-themes"
+import { useEffect, useState } from "react"
 
 interface Props {
   children: React.ReactNode
@@ -10,5 +11,19 @@ interface Props {
 }
 
 export function ThemeProvider({ children, ...props }: Props) {
-  return <NextThemesProvider {...props}>{children}</NextThemesProvider>
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  if (!mounted) {
+    return <>{children}</>
+  }
+
+  return (
+    <NextThemesProvider {...props}>
+      {children}
+    </NextThemesProvider>
+  )
 }
