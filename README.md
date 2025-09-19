@@ -130,6 +130,9 @@ npm run dev
 
 ## 🔧 Integração com Backend
 
+> Este frontend foi projetado para funcionar com o backend oficial:
+> **[Barber - Backend Spring Boot](https://github.com/llyndev/barber)**
+
 <div align="center">
 
 ### 📋 Configuração Necessária
